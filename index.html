@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presupuesto Manicura 2026 | Atelier de Uñas</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Galería Vertical Flotante -->
+    <div id="floating-gallery" class="floating-gallery" style="display: none;"></div>
+
+    <!-- Selector de Moneda -->
+    <div class="currency-selector">
+        <button id="btn-usd" class="currency-btn active">USD</button>
+        <button id="btn-ves" class="currency-btn">VES</button>
+    </div>
+
+    <!-- Hero Minimalista Claro -->
+    <header class="hero">
+        <div id="hero-bg" class="hero-bg"></div>
+        <div class="hero-content fade-in">
+            <h1>Manicura a Domicilio</h1>
+            <p>ATELIER DE UÑAS • 2026</p>
+            <p>Atendida por Dariana 💖</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Contenedor de Servicios -->
+        <div id="services-container">
+            <!-- Se llena con JS -->
+        </div>
+    </main>
+
+    <!-- Carrete Vertical Infinito (Fuera de la tarjeta) -->
+    <section class="vertical-reel-section fade-in">
+        <h2 class="section-title-alt">MI TRABAJO</h2>
+        <div class="vertical-slider-container">
+            <div id="slider-track" class="vertical-slider-track">
+                <!-- Se llena con JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Barra de Total (Limpia y Blanca) -->
+    <div class="total-bar">
+        <div class="total-info">
+            <p>Presupuesto Total</p>
+            <h3 id="total-amount">0$</h3>
+        </div>
+        <a href="https://wa.me/584241803912" id="reserve-btn" class="reserve-btn" target="_blank">
+            AGENDAR POR WHATSAPP
+        </a>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
