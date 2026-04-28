@@ -51,11 +51,12 @@ async function fetchBCVRate() {
             fetch('https://ve.dolarapi.com/v1/euros/oficial')
         ]);
 
+        const dataUSD = await resUSD.json();
         const dataEUR = await resEUR.json();
 
-        if (dataEUR.promedio) {
-            exchangeRate = dataEUR.promedio;
-            console.log(`Tasa Euro BCV aplicada: ${exchangeRate.toFixed(2)}`);
+        if (dataUSD.promedio && dataEUR.promedio) {
+            exchangeRate = (dataUSD.promedio + dataEUR.promedio) / 2;
+            console.log(`Tasa calculada (Promedio USD/EUR BCV): ${exchangeRate.toFixed(2)}`);
             updateTotal();
             renderServices();
         }
