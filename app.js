@@ -1,46 +1,46 @@
 const services = {
     bases: [
-        { id: 'semi', name: 'Semipermanente', price: 7 },
-        { id: 'jelly', name: 'Jelly', price: 10 },
-        { id: 'gel', name: 'Uñas en Gel', price: 12 },
-        { id: 'hibridas', name: 'Uñas Híbridas', price: 15 },
-        { id: 'acri-c', name: 'Acrílicas Cortas', price: 12 },
-        { id: 'acri-m', name: 'Acrílicas Medianas', price: 15 },
-        { id: 'acri-l', name: 'Acrílicas Largas', price: 18 }
+        { id: 'semi', name: 'Semipermanente', price: 7, priceUSD: 7 },
+        { id: 'jelly', name: 'Jelly', price: 12, priceUSD: 12 },
+        { id: 'gel', name: 'Uñas en Gel', price: 12, priceUSD: 12 },
+        { id: 'hibridas', name: 'Uñas Híbridas', price: 15, priceUSD: 15 },
+        { id: 'acri-c', name: 'Acrílicas Cortas', price: 12, priceUSD: 12 },
+        { id: 'acri-m', name: 'Acrílicas Medianas', price: 15, priceUSD: 15 },
+        { id: 'acri-l', name: 'Acrílicas Largas', price: 18, priceUSD: 18 }
     ],
     piedrerias: [
-        { id: 'p-med', name: 'Piedras medianas / Diseños simples', price: 1 },
-        { id: 'p-all', name: 'Piedrerías en todas las uñas', price: 5 }
+        { id: 'p-med', name: 'Piedras medianas / Diseños simples', price: 1, priceUSD: 0.5 },
+        { id: 'p-all', name: 'Piedrerías en todas las uñas', price: 5, priceUSD: 4 }
     ],
     ojoDeGato: [
-        { id: 'cat10', name: 'Ojo de Gato', price: 2 }
+        { id: 'cat10', name: 'Ojo de Gato', price: 2, priceUSD: 1 }
     ],
     especiales: [
-        { id: 'aurora', name: 'Aurora / Holo / Unicornio', price: 1 },
-        { id: 'cromo', name: 'Cromo / Espejo', price: 1 },
-        { id: 'sugar', name: 'Sugar / Arena', price: 1 },
-        { id: 'encap', name: 'Encapsulados', price: 2 },
-        { id: 'baby', name: 'Baby Boomer', price: 1 }
+        { id: 'aurora', name: 'Aurora / Holo / Unicornio', price: 1, priceUSD: 0.5 },
+        { id: 'cromo', name: 'Cromo / Espejo', price: 1, priceUSD: 0.5 },
+        { id: 'sugar', name: 'Sugar / Arena', price: 1, priceUSD: 0.5 },
+        { id: 'encap', name: 'Encapsulados', price: 2, priceUSD: 1 },
+        { id: 'baby', name: 'Baby Boomer', price: 1, priceUSD: 0.5 }
     ],
     disenos: [
-        { id: 'mano', name: 'Diseño a mano alzada (por uña)', price: 2, hasQuantity: true },
+        { id: 'mano', name: 'Diseño a mano alzada (por uña)', price: 2, priceUSD: 2, hasQuantity: true },
     ],
     largoForma: [
-        { id: 'forma', name: 'Forma especial (Stiletto, Coffin)', price: 1 },
-        { id: 'xl', name: 'Largo XL', price: 4 }
+        { id: 'forma', name: 'Forma especial (Stiletto, Coffin)', price: 1.5, priceUSD: 1 },
+        { id: 'xl', name: 'Largo XL', price: 5, priceUSD: 4 }
     ],
     extras: [
-        { id: 'relieve', name: 'Relieve', price: 1, hasQuantity: true },
-        { id: 'escultura', name: 'Escultura', price: 4 },
-        { id: 'dijes', name: 'Dijes (por uña)', price: 1, hasQuantity: true },
-        { id: 'retiro', name: 'Retiro', price: 2 },
-        { id: 'reparacion', name: 'Reparación de uña', price: 1, hasQuantity: true }
+        { id: 'relieve', name: 'Relieve', price: 1, priceUSD: 0.5, hasQuantity: true },
+        { id: 'escultura', name: 'Escultura', price: 5, priceUSD: 4 },
+        { id: 'dijes', name: 'Dijes (por uña)', price: 1, priceUSD: 0.5, hasQuantity: true },
+        { id: 'retiro', name: 'Retiro', price: 2, priceUSD: 1 },
+        { id: 'reparacion', name: 'Reparación de uña', price: 1, priceUSD: 0.5, hasQuantity: true }
     ]
 };
 
 let currentCurrency = 'USD';
 let selectedServices = {}; // Ahora es un objeto: { id: cantidad }
-let exchangeRate = 600.00;
+let exchangeRate = 60.00; // Tasa base inicial realista
 
 const images = Array.from({ length: 16 }, (_, i) => `Imagenes/Imagen (${i + 1}).jpeg`);
 
@@ -51,12 +51,11 @@ async function fetchBCVRate() {
             fetch('https://ve.dolarapi.com/v1/euros/oficial')
         ]);
 
-        const dataUSD = await resUSD.json();
         const dataEUR = await resEUR.json();
 
-        if (dataUSD.promedio && dataEUR.promedio) {
-            exchangeRate = (dataUSD.promedio + dataEUR.promedio) / 2;
-            console.log(`Tasa calculada (Promedio USD/EUR BCV): ${exchangeRate.toFixed(2)}`);
+        if (dataEUR.promedio) {
+            exchangeRate = dataEUR.promedio;
+            console.log(`Tasa Euro BCV aplicada: ${exchangeRate.toFixed(2)}`);
             updateTotal();
             renderServices();
         }
@@ -102,13 +101,15 @@ function renderServices() {
                 `;
             }
 
+            const displayPrice = currentCurrency === 'USD' ? (item.priceUSD || item.price) : item.price;
+
             div.innerHTML = `
                 <div class="service-info">
                     <h4>${item.name}</h4>
                 </div>
                 <div class="service-actions">
                     ${controlUI}
-                    <div class="service-price">${formatPrice(item.price)}</div>
+                    <div class="service-price">${formatPrice(displayPrice)}</div>
                 </div>
             `;
 
@@ -146,23 +147,29 @@ function formatCategoryName(cat) {
 
 function formatPrice(priceUSD) {
     if (currentCurrency === 'USD') return `${priceUSD}$`;
-    return `${(priceUSD * exchangeRate).toFixed(2)} Bs.`;
+    const priceVES = (priceUSD * exchangeRate).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return `${priceVES} Bs.`;
 }
 
 function updateTotal() {
-    let totalUSD = 0;
+    let totalRef = 0;
+    let totalCash = 0;
     for (const id in selectedServices) {
         const qty = selectedServices[id];
         for (const cat in services) {
             const item = services[cat].find(i => i.id === id);
-            if (item) totalUSD += (item.price * qty);
+            if (item) {
+                totalRef += (item.price * qty);
+                totalCash += ((item.priceUSD || item.price) * qty);
+            }
         }
     }
-    document.getElementById('total-amount').textContent = formatPrice(totalUSD);
-    updateWhatsAppLink(totalUSD);
+    const finalTotal = currentCurrency === 'USD' ? totalCash : totalRef;
+    document.getElementById('total-amount').textContent = formatPrice(finalTotal);
+    updateWhatsAppLink(totalRef, totalCash);
 }
 
-function updateWhatsAppLink(totalUSD) {
+function updateWhatsAppLink(totalRef, totalCash) {
     const btn = document.getElementById('reserve-btn');
     let text = `¡Hola Dariana! 💖 Me encantaría agendar una cita. He usado tu calculadora y este es mi presupuesto estimado:\n\n`;
 
@@ -172,12 +179,24 @@ function updateWhatsAppLink(totalUSD) {
             const item = services[cat].find(i => i.id === id);
             if (item) {
                 const qtyText = qty > 1 ? ` (x${qty})` : '';
-                text += `- *${item.name}*${qtyText} ($${item.price * qty})\n`;
+                const itemPriceRef = item.price * qty;
+                const itemPriceCash = (item.priceUSD || item.price) * qty;
+
+                if (currentCurrency === 'USD') {
+                    text += `- *${item.name}*${qtyText} (${itemPriceCash}$)\n`;
+                } else {
+                    const priceVES = (itemPriceRef * exchangeRate).toLocaleString('es-VE', { minimumFractionDigits: 2 });
+                    text += `- *${item.name}*${qtyText} (${priceVES} Bs.)\n`;
+                }
             }
         }
     }
 
-    text += `\n*Total Estimado: ${totalUSD}$*\n\n`;
+    const totalVES = (totalRef * exchangeRate).toLocaleString('es-VE', { minimumFractionDigits: 2 });
+
+    text += `\n*TOTAL ESTIMADO:*\n`;
+    text += `💰 Pago en Efectivo: *${totalCash}$*\n`;
+    text += `🏦 Pago en Bolívares: *${totalVES} Bs.*\n\n`;
     text += `Quedo atenta a tu confirmación para coordinar el día y la hora. ¡Muchas gracias! 😊`;
 
     btn.href = `https://wa.me/584241803912?text=${encodeURIComponent(text)}`;
