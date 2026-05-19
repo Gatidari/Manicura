@@ -17,15 +17,6 @@
 - **JavaScript (ES6+):** Lógica asíncrona para tasas de cambio y gestión de estado.
 - **DolarAPI:** Integración con tasas oficiales del BCV.
 
-## 🚀 Instalación Local
-
-1. Clona este repositorio:
-   ```bash
-   git clone https://github.com/TU_USUARIO/TU_REPOSITORIO.git
-   ```
-2. Abre `index.html` en tu navegador.
-3. Asegúrate de tener las imágenes de tus trabajos en la carpeta `/Imagenes` con el formato `Imagen (1).jpeg`, `Imagen (2).jpeg`, etc.
-
 ## 💖 Créditos
 
 Diseñado con amor para **Atelier Dariana**. 
